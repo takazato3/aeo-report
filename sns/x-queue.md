@@ -229,3 +229,19 @@
 - [ ] (2026-11-23生成 | video-youtube-ai-search)
   動画の自動字幕、誤変換そのまま放置してません？文字起こしがAIにとっての手がかりになりうる一方、固有名詞の誤変換が多いと逆に不正確な情報扱いになるかもという話です。皆さんの動画、字幕まで見直したことあります？
   URL: https://app.ops-octopus.com/blog/video-youtube-ai-search.html
+
+- [ ] (2026-11-30生成 | pricing-page-ai-search)
+  料金ページの「要お問い合わせ」ボタン、営業の都合で置いてるだけなのに、金額感がまるごと外に出てないページになってません？最低価格帯だけでもテキストで出しておくと、AIが比較の材料にできるかもという話を整理しました。自社の料金ページ、数字出てますか？🐙 #AI検索
+  URL: https://app.ops-octopus.com/blog/pricing-page-ai-search.html
+
+- [ ] (2026-11-30生成 | pricing-page-ai-search)
+  競合の料金ページには価格帯が書いてあるのに、自社は「ご相談ください」だけ…なんてことありませんか？比較される土俵にすら立ててないかもという、地味に怖い話を整理してみました。皆さんの料金ページ、プラン同士の違いって比較表になってます？
+  URL: https://app.ops-octopus.com/blog/pricing-page-ai-search.html
+
+- [ ] (2026-11-30生成 | contact-support-page-ai-search)
+  お問い合わせページ、フォームか電話番号を置いて終わりにしてません？対応時間とか対応範囲がテキストで書かれてないと、サポート体制についてAIに聞かれても答えようがないかもという話を整理しました🐙 #AI検索
+  URL: https://app.ops-octopus.com/blog/contact-support-page-ai-search.html
+
+- [ ] (2026-11-30生成 | contact-support-page-ai-search)
+  サポート窓口、「迅速に対応します」だけで終わってません？具体的な対応時間とか返信目安まで書いてあるページとそうでないページ、地味に差が出るかもという話です。自社のお問い合わせページ、見直したことあります？
+  URL: https://app.ops-octopus.com/blog/contact-support-page-ai-search.html
