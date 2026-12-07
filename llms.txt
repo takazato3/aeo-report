@@ -13,6 +13,8 @@
 
 AEO・GEO・LLMOやAI検索時代のブランドの見え方について調査・解説する記事一覧です。
 
+- [会社沿革ページはAIにどう参照されているのか](https://app.ops-octopus.com/blog/company-history-page-ai-search.html): 会社沿革・企業ヒストリーページの書き方が、AIの回答での自社の説明され方に関係するのか。年表の中身と節目の出来事の書き方を整理します。
+- [ポッドキャストはAIの回答にどう使われるのか](https://app.ops-octopus.com/blog/podcast-ai-search.html): 自社ポッドキャストの配信内容が、AI検索での回答材料としてどう扱われうるのかを整理します。配信ノート・文字起こしの役割についても見ていきます。
 - [お問い合わせ・サポートページはAIにどう参照されているのか](https://app.ops-octopus.com/blog/contact-support-page-ai-search.html): お問い合わせフォームやサポートページの情報が、AI検索での自社理解にどう関わりうるのかを整理します。FAQページ・著者情報ページとの役割の違いも見ていきます。
 - [料金ページ・価格表はAIにどう参照されているのか](https://app.ops-octopus.com/blog/pricing-page-ai-search.html): 料金ページ・価格表の情報が、AI検索での比較・推奨にどう関わりうるのかを整理します。構造化データ・FAQページとの役割の違いも見ていきます。
 - [YouTube動画や文字起こしはAIの回答に使われるのか](https://app.ops-octopus.com/blog/video-youtube-ai-search.html): 自社のYouTube動画や解説動画が、AI検索での回答材料としてどう扱われうるのかを整理します。文字起こし・構造化データの役割についても見ていきます。
