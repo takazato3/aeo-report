@@ -245,3 +245,19 @@
 - [ ] (2026-11-30生成 | contact-support-page-ai-search)
   サポート窓口、「迅速に対応します」だけで終わってません？具体的な対応時間とか返信目安まで書いてあるページとそうでないページ、地味に差が出るかもという話です。自社のお問い合わせページ、見直したことあります？
   URL: https://app.ops-octopus.com/blog/contact-support-page-ai-search.html
+
+- [ ] (2026-12-07生成 | company-history-page-ai-search)
+  会社沿革ページ、周年記念で凝ったタイムライン作ったきり、各年の出来事は見出しだけで終わってません？具体的な中身がテキストで書かれてないと、意外と読み取ってもらえてないのかもという話を整理しました。自社の年表、見出し以上の中身ありますか？🐙 #AI検索
+  URL: https://app.ops-octopus.com/blog/company-history-page-ai-search.html
+
+- [ ] (2026-12-07生成 | company-history-page-ai-search)
+  沿革ページって会社概要と内容がかぶる気がして後回しにしがちですが、「なぜその事業をしているのか」を説明できるのは案外沿革側だったりするかもという話です。周年用のタイムライン、見出し以上の中身が書いてあるか気になってきました。皆さんの会社の年表はどうですか？
+  URL: https://app.ops-octopus.com/blog/company-history-page-ai-search.html
+
+- [ ] (2026-12-07生成 | podcast-ai-search)
+  自社ポッドキャスト、配信ノートが「第〇回:〇〇について話しました」の一文で終わってません？音声でどれだけ丁寧に話しても、テキストになってないと意外と参照されにくいかもという話を整理しました。配信ノート、あらすじ以上の中身ありますか？🐙 #AI検索
+  URL: https://app.ops-octopus.com/blog/podcast-ai-search.html
+
+- [ ] (2026-12-07生成 | podcast-ai-search)
+  ポッドキャストって動画と違って字幕という逃げ道がないから、文字起こししない限りテキストがまるごと残らないんですよね。看板回だけでも書き起こししてみようかなと思っている今日このごろです。皆さんの配信、文字起こしってしてますか？
+  URL: https://app.ops-octopus.com/blog/podcast-ai-search.html
