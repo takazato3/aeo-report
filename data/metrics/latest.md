@@ -1,8 +1,8 @@
-# 週次メトリクスレポート（2026-12-07）
+# 週次メトリクスレポート（2026-12-14）
 
 ## データ取得ステータス
 
-- GSC: 取得成功（プロパティ: `https://app.ops-octopus.com/`、期間: 2026-11-09 〜 2026-12-06、行数: 2）
+- GSC: 取得成功（プロパティ: `https://app.ops-octopus.com/`、期間: 2026-11-16 〜 2026-12-13、行数: 2）
 - GA4: 取得成功（ページ数: 2）
 
 ## a. ブログ記事別サマリー（GSC・直近28日）
@@ -34,30 +34,13 @@
 注記: GA4の標準Data APIでは「どのブログ記事からdetail.htmlへ遷移したか」というセッション内の経路（ファネル）は取得できない（BigQueryエクスポートまたはExploreのファネル探索が必要）。以下はdetail.html単体のセッション数・エンゲージメント率の参考値。
 - detail.htmlのデータが見つかりませんでした。
 
+
 ## 今週の実施アクション
 
-- データ状況：GSC・GA4とも取得成功だが、機会クエリ（b）・CTR改善候補（c）・
-  クエリギャップ（d）のいずれも該当なし。CTR改善/リライト/新規生成の通常判断
-  ロジックから実施できるアクションが0件だったため、改善バックログを確認。
-- バックログ処理：CONTENT_AUTOPILOT.mdの改善バックログを確認したが、唯一の
-  未処理項目（OpsOctopus実測データ・レポート画像の記事への挿入）はDeep Scan
-  本番稼働待ちで引き続き着手不可のため、処理可能な項目なしと判断。
-- 新規記事生成（2本・P2→P1昇格）：KEYWORD_MAP.mdのP2プール（会社沿革ページ／
-  パートナー・代理店ページ／ポッドキャストの3件）のうち、既存P1記事との内部
-  リンクが特に張りやすい2件を記事化。
-  1. `blog/posts/company-history-page-ai-search.md`（会社沿革ページはAIにどう
-     参照されているのか）— company-profile-page-ai / press-release-ai-search /
-     primary-source-ai-search / brand-name-ai-search へリンク
-  2. `blog/posts/podcast-ai-search.md`（ポッドキャストはAIの回答にどう使われる
-     のか）— video-youtube-ai-search / employee-interview-ai-search /
-     seminar-webinar-ai-search / structured-data-aeo へリンク
-  KEYWORD_MAP.mdでP2→P1昇格（2026-12-07）を記録済み。残り1件
-  （パートナー・代理店ページ）はP2としてプールに保持。
-- WRITING_RHYTHM.mdの点検手順（話題テスト・漏出テスト等）を2記事に実施済み。
-- `python build.py` 実行済み・ビルド成功（blog記事48件、sitemap 56件）。
-- SNS転用：新規記事2本について、各2案のX投稿ドラフトを`sns/x-queue.md`の
-  未投稿セクション末尾に追記。新規記事が2本以上のため、note記事ドラフトを
-  `sns/note-drafts/2026-12-07-company-history-and-podcast.md`として新規生成。
-  x-queue.mdに`[x]`済み項目がなかったため、x-posted.mdへの移動は実施なし。
-  未投稿件数は62件（5件以上）のため補充は不要と判断。
-
+- 分析結果：GSCは2行（what-is-aeoのみ、impressions 12・clicks 0）で、機会クエリ・CTR改善候補・クエリギャップはいずれも該当なし。GA4のブログデータも0件のため、判断ロジック（CTR改善/リライト/新規生成）の発動条件を満たさず、分析不能扱いとしました。
+- 改善バックログ：未処理で着手可能な項目はなし（残る「OpsOctopus実測データ挿入」はDeep Scan本番稼働待ちのため保留）。
+- 新規記事（1本）：`partner-agency-page-ai-search`（パートナー・代理店ページはAIの回答にどう使われうるか）。KEYWORD_MAP.mdのP2から選定（既存P1の case-study-ai-citation / company-profile-page-ai / contact-support-page-ai-search / review-site-ai-search / structured-data-aeo と内部リンクが張りやすいため）。P2→P1（2026-12-14昇格）を記録。
+- P2プールが空になったため、次回の候補棚卸しをCONTENT_AUTOPILOT.mdの改善バックログに追記。
+- WRITING_RHYTHM.md点検：話題テスト・漏出テスト・拍・境界を実施。問題なし。
+- `python build.py`：成功（記事49件、sitemap.xml 57件）。
+- SNS：X投稿ドラフト2案を sns/x-queue.md に追記。新規記事は1本のためnote記事は生成せず。x-queue.mdに[x]項目はなく、移動対象なし。
