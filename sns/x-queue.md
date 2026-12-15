@@ -261,3 +261,11 @@
 - [ ] (2026-12-07生成 | podcast-ai-search)
   ポッドキャストって動画と違って字幕という逃げ道がないから、文字起こししない限りテキストがまるごと残らないんですよね。看板回だけでも書き起こししてみようかなと思っている今日このごろです。皆さんの配信、文字起こしってしてますか？
   URL: https://app.ops-octopus.com/blog/podcast-ai-search.html
+
+- [ ] (2026-12-14生成 | partner-agency-page-ai-search)
+  パートナーページ、提携先のロゴをずらっと並べて「ご紹介します」で終わってません？画像だけだと、どんな関係なのかテキストでは残らなくて、意外と読み取ってもらえてないかもという話を整理しました。自社のパートナーページ、ロゴ以外の説明ありますか？🐙 #AI検索
+  URL: https://app.ops-octopus.com/blog/partner-agency-page-ai-search.html
+
+- [ ] (2026-12-14生成 | partner-agency-page-ai-search)
+  ロゴのalt属性が空のまま公開しちゃってること、地味にありがちだなと思って記事にしました。提携先が10社あっても、外からは「提携情報がほぼないページ」に見えてる可能性もあるかもしれません。主要な提携先だけでも、1〜2文の説明があるといいのかも。皆さんのところはどうですか？
+  URL: https://app.ops-octopus.com/blog/partner-agency-page-ai-search.html
