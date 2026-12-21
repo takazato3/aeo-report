@@ -269,3 +269,19 @@
 - [ ] (2026-12-14生成 | partner-agency-page-ai-search)
   ロゴのalt属性が空のまま公開しちゃってること、地味にありがちだなと思って記事にしました。提携先が10社あっても、外からは「提携情報がほぼないページ」に見えてる可能性もあるかもしれません。主要な提携先だけでも、1〜2文の説明があるといいのかも。皆さんのところはどうですか？
   URL: https://app.ops-octopus.com/blog/partner-agency-page-ai-search.html
+
+- [ ] (2026-12-21生成 | news-announcement-page-ai-search)
+  お知らせページ、「〇〇のお知らせ」という見出しだけで公開しちゃってること、ありませんか？日付に年がなかったり、何が変わったのか本文に書いてなかったりすると、外からは意外と読み取りにくいのかもしれません。直近の数件だけでも、変更内容を2〜3文足してみるのはどうでしょう。皆さんのところはどうしてますか？🐙 #AI検索
+  URL: https://app.ops-octopus.com/blog/news-announcement-page-ai-search.html
+
+- [ ] (2026-12-21生成 | news-announcement-page-ai-search)
+  終わったキャンペーンのお知らせ、そのまま残ってること地味に多いですよね。消すと履歴がなくなるし、残すと古い情報が今のものに見えるかもしれない…という悩ましい話を整理しました。「終了しました」と一言添えるくらいが落としどころなのかも。どうしてますか？
+  URL: https://app.ops-octopus.com/blog/news-announcement-page-ai-search.html
+
+- [ ] (2026-12-21生成 | service-comparison-page-ai-search)
+  比較ページの表、自社だけ○がずらっと並んでると、読む側は「この基準は誰が決めたの？」と思いがちなのかもしれません。軸の説明と根拠を1文ずつ足すだけでも、印象は変わりそうです。自社の比較ページ、○×の理由って書いてありますか？🐙 #AI検索
+  URL: https://app.ops-octopus.com/blog/service-comparison-page-ai-search.html
+
+- [ ] (2026-12-21生成 | service-comparison-page-ai-search)
+  比較ページを書く前に、AIが自社と競合をどう並べてるか見ておくと、補うべき論点が見えてくるかも。自分が思ってる強みと、AIが挙げる特徴って、意外とズレてることもあるみたいです。3AIに同じ質問を投げて並べるのは地味に面倒ですが、試しに1回やってみる価値はありそうです。見たことある人いますか？
+  URL: https://app.ops-octopus.com/blog/service-comparison-page-ai-search.html
