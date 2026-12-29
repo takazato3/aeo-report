@@ -13,6 +13,8 @@
 
 AEO・GEO・LLMOやAI検索時代のブランドの見え方について調査・解説する記事一覧です。
 
+- [リリースノート・更新履歴はAIにどう参照されているのか](https://app.ops-octopus.com/blog/release-notes-ai-search.html): 製品の更新履歴やリリースノートが、AI検索での機能の説明にどう関わりうるのかを整理します。社内向けの言葉で書かれた履歴の見直し方も扱います。
+- [資料請求・申込ページはAIにどう読まれているのか](https://app.ops-octopus.com/blog/request-form-page-ai-search.html): 資料請求や申込のページに書かれた情報が、AI検索での自社の説明にどう関わりうるのかを整理します。入力欄だけのページで起きやすいことも見ていきます。
 - [ニュース・お知らせページはAIにどう参照されているのか](https://app.ops-octopus.com/blog/news-announcement-page-ai-search.html): 自社サイトのニュース・お知らせページが、AI検索での自社の見え方にどう関わりうるのかを整理します。日付と見出しだけの一覧で起きやすいことも見ていきます。
 - [サービス比較ページはAIの回答にどう使われうるのか](https://app.ops-octopus.com/blog/service-comparison-page-ai-search.html): 自社サービスと他社を比べるページが、AI検索での自社の見え方にどう関わりうるのかを整理します。自社に都合のよい比較表で起きやすいことも見ていきます。
 - [パートナー・代理店ページはAIの回答にどう使われうるか](https://app.ops-octopus.com/blog/partner-agency-page-ai-search.html): パートナー企業・販売代理店の一覧ページが、AI検索での自社の見え方にどう関わりうるのかを整理します。ロゴ並びだけのページで起きやすいことも見ていきます。

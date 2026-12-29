@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料請求・申込ページはAIにどう読まれているのか | Ops Octopus ブログ</title>
+  <meta name="description" content="資料請求や申込のページに書かれた情報が、AI検索での自社の説明にどう関わりうるのかを整理します。入力欄だけのページで起きやすいことも見ていきます。">
+  <link rel="canonical" href="https://app.ops-octopus.com/blog/request-form-page-ai-search.html">
+  <meta property="og:title" content="資料請求・申込ページはAIにどう読まれているのか | Ops Octopus ブログ">
+  <meta property="og:description" content="資料請求や申込のページに書かれた情報が、AI検索での自社の説明にどう関わりうるのかを整理します。入力欄だけのページで起きやすいことも見ていきます。">
+  <meta property="og:url" content="https://app.ops-octopus.com/blog/request-form-page-ai-search.html">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "資料請求・申込ページはAIにどう読まれているのか",
+  "description": "資料請求や申込のページに書かれた情報が、AI検索での自社の説明にどう関わりうるのかを整理します。入力欄だけのページで起きやすいことも見ていきます。",
+  "datePublished": "2026-12-28",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "name": "Ops Octopus"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ops Octopus"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "説明文を増やすと、申込の完了率が下がりませんか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一概には言えません。気になる場合は、説明を入力欄の下に置くなど、入力の流れを妨げない配置を試す方法があります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "申込ページを検索対象から外している場合はどうなりますか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI側がそのページにたどり着きにくくなる可能性があります。外す方針を保つ場合は、申込の流れや条件をサービス紹介ページなどの公開ページにも書いておく方法が考えられます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "構造化データを追加すれば十分ですか。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "構造化データだけで十分とは言えません。まず本文のテキストとして条件が書かれている状態を整え、そのうえで補助として検討する順番が現実的です。"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNTX6D35RB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNTX6D35RB');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --navy-950: #061426;
+      --navy-900: #081b33;
+      --navy-800: #102a4a;
+      --blue-gray-50: #f4f7fb;
+      --blue-gray-100: #eaf0f7;
+      --off-white: #fbfaf6;
+      --white: #ffffff;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --text-dark: #132033;
+      --text-muted: #5f6f85;
+      --border: #dce4ef;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+        Arial, Meiryo, sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Header ─── */
+    .header {
+      background: #0d2340;
+      height: auto;
+      padding: 1.5rem 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-img { height: 56px; width: auto; display: block; }
+    .nav-logo-text { flex-direction: column; gap: 2px; }
+    .nav-logo-name { font-size: 17px; font-weight: 700; color: var(--off-white); letter-spacing: 0.02em; white-space: nowrap; }
+    .nav-logo-sub { font-size: 11px; color: rgba(251,250,246,0.55); white-space: nowrap; }
+    .header-nav { display: flex; align-items: center; gap: 24px; }
+    .header-nav a { font-size: 14px; color: rgba(251,250,246,0.75); text-decoration: none; transition: color 0.15s; white-space: nowrap; }
+    .header-nav a:hover { color: var(--off-white); }
+    .btn-nav-cta {
+      background: var(--amber-400);
+      color: var(--text-dark) !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      padding: 7px 14px;
+      border-radius: 6px;
+      transition: background 0.15s !important;
+      white-space: nowrap;
+    }
+    .btn-nav-cta:hover { background: var(--amber-500) !important; }
+    .nav-cta-tax { font-size: 0.8em; }
+    .nav-cta-short { display: none; }
+
+    @media (max-width: 768px) {
+      .header-nav { gap: 14px; }
+      .header-nav .nav-link-hide { display: none; }
+      .nav-cta-full  { display: none; }
+      .nav-cta-short { display: inline; }
+    }
+    @media (max-width: 480px) {
+      .header-nav { gap: 10px; }
+    }
+
+    /* ─── Breadcrumb ─── */
+    .breadcrumb {
+      background: var(--navy-900);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+    }
+    .breadcrumb a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.15s; }
+    .breadcrumb a:hover { color: rgba(255,255,255,0.85); }
+    .breadcrumb .sep { color: rgba(255,255,255,0.25); }
+    .breadcrumb .current { color: rgba(255,255,255,0.75); }
+
+    /* ─── Article ─── */
+    .article-page { background: var(--white); padding: 48px 24px 0; }
+    .article-inner { max-width: 720px; margin: 0 auto; }
+
+    .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .article-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber-500);
+      background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(245,158,11,0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .article-title {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+      font-feature-settings: "palt";
+      margin-bottom: 14px;
+    }
+
+    .article-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-body { font-size: 1.05rem; line-height: 1.9; color: var(--text-dark); }
+    .article-body h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--amber-400);
+      display: inline-block;
+    }
+    .article-body h3 { font-size: 1.15rem; font-weight: 700; color: var(--text-dark); margin: 28px 0 12px; }
+    .article-body p { margin-bottom: 20px; }
+    .article-body ul, .article-body ol { margin: 0 0 20px 1.4em; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body a { color: #1B6CA8; }
+    .article-body a:hover { text-decoration: underline; }
+    .article-body strong { font-weight: 700; }
+    .article-body blockquote {
+      border-left: 3px solid var(--amber-400);
+      background: var(--blue-gray-50);
+      padding: 12px 18px;
+      margin: 0 0 20px;
+      color: var(--text-muted);
+    }
+    .article-body code {
+      background: var(--blue-gray-50);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    .article-back { margin: 40px 0 0; }
+    .article-back a { font-size: 14px; color: var(--text-muted); text-decoration: none; }
+    .article-back a:hover { color: var(--text-dark); }
+
+    /* ─── CTA ─── */
+    .article-cta {
+      margin-top: 56px;
+      background: var(--blue-gray-50);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+    .article-cta p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .btn-primary {
+      background: var(--amber-400);
+      color: var(--text-dark);
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: inline-block;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--amber-500); }
+
+    /* ─── Footer ─── */
+    .footer { background: var(--navy-900); padding: 2rem 1.5rem; margin-top: 64px; }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-brand-name { font-size: 16px; font-weight: 600; color: var(--off-white); margin-bottom: 4px; }
+    .footer-brand-sub { font-size: 12px; color: rgba(251,250,246,0.5); line-height: 1.5; }
+    .footer-brand-tagline { font-style: italic; }
+    .footer-links { display: flex; flex-direction: row; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .footer-link { font-size: 13px; color: var(--off-white); text-decoration: none; opacity: 0.8; transition: opacity 0.15s; }
+    .footer-link:hover { opacity: 1; }
+    .footer-copy { font-size: 12px; color: rgba(251,250,246,0.4); text-align: right; }
+
+    @media (max-width: 768px) {
+      .article-page { padding: 36px 16px 0; }
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .footer-links { justify-content: center; }
+      .footer-copy { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <a href="/" class="nav-logo">
+      <img src="/assets/images/logo.png" alt="Ops Octopus" class="nav-logo-img"
+        onerror="this.style.display='none'; document.getElementById('nav-logo-text').style.display='flex';">
+      <div id="nav-logo-text" style="display:none;" class="nav-logo-text">
+        <span class="nav-logo-name">🐙 Ops Octopus</span>
+        <span class="nav-logo-sub">AIブランド調査レポート</span>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a class="nav-link-hide" href="/#report">レポート内容</a>
+      <a class="nav-link-hide" href="/#quick-scan">Quick Scan</a>
+      <a class="nav-link-hide" href="/samples.html">サンプル</a>
+      <a class="nav-link-hide" href="/#deep-scan">DEEP</a>
+      <a class="nav-link-hide" href="/blog/">ブログ</a>
+      <a class="btn-nav-cta" href="https://buy.stripe.com/6oU14ndhZcAR4XR1EKcwg00" onclick="gtag('event', 'cta_click_header', { page: location.pathname })">
+        <span class="nav-cta-full">¥300<span class="nav-cta-tax">（税込）</span>で購入</span>
+        <span class="nav-cta-short">¥300<span class="nav-cta-tax">（税込）</span>で購入</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- パンくず -->
+  <nav class="breadcrumb">
+    <a href="/">ホーム</a>
+    <span class="sep">›</span>
+    <a href="/blog/">ブログ</a>
+    <span class="sep">›</span>
+    <span class="current">資料請求・申込ページはAIにどう読まれているのか</span>
+  </nav>
+
+  <main class="article-page">
+    <div class="article-inner">
+      <article>
+        <div class="article-tags">
+          <span class="article-tag">AEO</span>
+          <span class="article-tag">コンテンツ</span>
+        </div>
+        <h1 class="article-title">資料請求・申込ページはAIにどう読まれているのか</h1>
+        <p class="article-meta"><time datetime="2026-12-28">2026年12月28日</time></p>
+
+        <div class="article-body">
+<p>資料請求や申込のページは、入力欄と送信ボタンが並んでいれば十分だと考えていないでしょうか。結論としては、「何が届くのか」「申し込むと何が起きるのか」がテキストで書かれていないページは、AIが申込の流れを説明する材料になりにくいと考えられます。入力欄の周りに数行の説明があるだけでも、手がかりは増えそうです。ここでは、資料請求・申込ページがAI検索の文脈でどう位置づけられそうかを整理します。</p>
+<h2>入力欄が主役になりやすい理由</h2>
+<p>このページは、入力の手間を減らすことを目的に作られがちです。余計な文章は離脱のもとになる。だから項目を絞り、説明を削る。その判断には筋が通っています。</p>
+<p>ただ、削った結果として、ページに残る文章が「以下のフォームにご入力ください」の一文だけになることがあります。申し込む人は直前に別のページを読んでいるので、困らないかもしれません。このページだけを読んだ場合はどうでしょうか。何の資料なのか、費用がかかるのか、いつ届くのか。どれも分からないままです。</p>
+<h2>AIが申込の流れを聞かれたとき</h2>
+<p>利用者がAIに「このサービスはどうやって申し込むのか」「資料をもらうと営業の電話が来るのか」と尋ねる場面は、十分に考えられます。AIがそのとき申込ページを参照するかどうかは、外からは確かめにくいところです。参照されるとしても、書かれていないことは読み取れません。</p>
+<p>入力欄の項目名は並んでいるから、何を聞かれるかは伝わるはず。そう思いたくなります。しかし、項目名から分かるのは、送る側が入力する内容までです。受け取る側に何が起きるのかは、別に書いておく必要がありそうです。</p>
+<p>また、外部のフォームサービスを埋め込んでいる場合、埋め込まれた部分の文章は、AIのクローラーに読まれないこともありえます。説明文はフォームの外、ページ本体の側に置いておくほうが無難です。</p>
+<h2>書いておくと手がかりになりそうな情報</h2>
+<p>候補として挙げられるのは、次のような内容です。</p>
+<ul>
+<li>届くもの（資料の名称、扱っているテーマ、形式）</li>
+<li>費用の有無</li>
+<li>送信してから届くまでの目安</li>
+<li>申込後の連絡の有無と方法</li>
+<li>対象となる相手（法人のみ、個人も可など）</li>
+</ul>
+<p>どれも、問い合わせる前に知っておきたいことです。<a href="/blog/pricing-page-ai-search.html">料金ページ・価格表はAIにどう参照されているのか</a>で触れた条件の書き方と同じで、「無料」の一語よりも、何がどこまで無料なのかが分かる文のほうが、誤って伝わる余地は小さくなると考えられます。</p>
+<h2>資料の中身との関係</h2>
+<p>資料請求の場合、資料そのものはフォームの先にあります。AIがその中身まで読む可能性は低いと考えられるため、<a href="/blog/whitepaper-ai-citation.html">ホワイトペーパー・資料コンテンツはAIにどう使われうるのか</a>で整理したように、要点を公開ページ側に残しておく発想が役に立ちます。</p>
+<p>申込ページに置くなら、目次と数行の要約で足ります。長い解説は要りません。入力の邪魔にならない位置、たとえば入力欄の下にまとめる形もあります。</p>
+<h2>窓口の案内とのつなぎ方</h2>
+<p>申込の前に質問したい人もいます。その行き先がページに書かれていないと、入力するか閉じるかの二択になりがちです。<a href="/blog/contact-support-page-ai-search.html">お問い合わせ・サポートページはAIにどう参照されているのか</a>で触れた窓口の説明や、<a href="/blog/faq-pages-ai-search.html">FAQページ</a>へのリンクを一つ添えておくと、疑問の解決先がたどりやすくなります。</p>
+<p>同じ条件が複数のページに書かれている場合は、食い違いにも注意が必要です。サービス紹介では「最短即日」、申込ページでは「数営業日」。こうした差が残っていると、どちらが回答に使われるかは読めません。</p>
+<h2>資料請求・申込ページを見直す際の観点</h2>
+<p>まず、このページだけを読んで、何が届き、何が起きるのかが分かるかを確認します。初めて見る人のつもりで読むと、抜けに気づきやすくなります。次に、その説明がフォームの埋め込み部分の外にテキストで書かれているか。最後に、他のページの条件と一致しているか。</p>
+<p>入力項目を増やす話ではないため、数行の追記から始められます。冒頭の「ご入力ください」の下に、何が届くのかを一文足すところからでもよさそうです。</p>
+<h2>よくある質問</h2>
+<p><strong>Q. 説明文を増やすと、申込の完了率が下がりませんか。</strong><br>
+A. 一概には言えません。気になる場合は、説明を入力欄の下に置くなど、入力の流れを妨げない配置を試す方法があります。</p>
+<p><strong>Q. 申込ページを検索対象から外している場合はどうなりますか。</strong><br>
+A. AI側がそのページにたどり着きにくくなる可能性があります。外す方針を保つ場合は、申込の流れや条件をサービス紹介ページなどの公開ページにも書いておく方法が考えられます。</p>
+<p><strong>Q. 構造化データを追加すれば十分ですか。</strong><br>
+A. 構造化データだけで十分とは言えません。まず本文のテキストとして条件が書かれている状態を整え、そのうえで補助として検討する順番が現実的です。</p>
+        </div>
+      </article>
+
+      <div class="article-cta">
+        <p>AIにあなたのブランドはどう見えている？<br>まずは300円のQuick Scanから。</p>
+        <a href="/detail.html#cta" class="btn-primary" onclick="gtag('event', 'cta_click_blog_post', { page: location.pathname })">Quick Scan ¥300 で調べる →</a>
+      </div>
+
+      <p class="article-back"><a href="/blog/">← ブログ一覧に戻る</a></p>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand-name">🐙 Ops Octopus</p>
+        <p class="footer-brand-sub">AIブランド調査レポート</p>
+        <p class="footer-brand-sub footer-brand-tagline">「知りたい」に、するっと。</p>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="/blog/">ブログ</a>
+        <a class="footer-link" href="/terms.html">利用規約</a>
+        <a class="footer-link" href="/legal.html">特定商取引法に基づく表記</a>
+        <a class="footer-link" href="/privacy.html">プライバシーポリシー</a>
+      </div>
+      <p class="footer-copy">© 2026 Ops Octopus. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
